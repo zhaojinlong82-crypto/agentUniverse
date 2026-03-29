@@ -7,7 +7,7 @@ profile:
     name: 'qwen-max'
     temperature: 0.1
 memory:
-  name: ''
+  conversation_memory: 'global_conversation_memory'
 metadata:
   type: 'AGENT'
   module: 'methane_expert_app.intelligence.agentic.agent.agent_template.methane_planning_agent_template'

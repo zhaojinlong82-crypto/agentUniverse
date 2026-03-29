@@ -11,6 +11,7 @@ instruction: |
   - 不得编造数据库中不存在的信息。
   - 不得输出互相矛盾的数字。
   - 优先使用执行结果中的数字作为证据。
+  - 单位必须来自执行结果中的明确字段（如 unit）；若无明确单位，必须写“单位未在结果中明确给出”，禁止猜测为“立方英尺/吨”等。
 
   历史对话:
   {chat_history}
@@ -24,4 +25,3 @@ instruction: |
 metadata:
   type: 'PROMPT'
   version: 'methane_expressing.cn'
-

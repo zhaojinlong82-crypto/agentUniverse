@@ -169,6 +169,7 @@ cython_debug/
 *.pyc
 __pycache__/
 /poetry.lock
+examples/methane_expert_app/intelligence/test/.rl_logs/
 
 
 # vscode

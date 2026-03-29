@@ -6,6 +6,7 @@ instruction: |
   2. 如果结果为空，说明可能原因（筛选条件、数据缺失、口径问题）。
   3. 尽量保留关键数值，不要泛化。
   4. 对“城市”相关问题优先解释为 county 粒度（若无 city 字段）。
+  5. 单位不得臆测：只有结果中明确出现单位字段（如 unit）时才可写单位；否则写“单位未在结果中明确给出”。
 
   历史对话:
   {chat_history}
@@ -19,4 +20,3 @@ instruction: |
 metadata:
   type: 'PROMPT'
   version: 'methane_executing.cn'
-

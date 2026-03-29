@@ -1,0 +1,8 @@
+name: 'sqlite_conversation_memory_storage'
+description: 'sqlite conversation memory storage for methane_expert_app'
+sqldb_path: 'sqlite:///../../intelligence/db/sqlite_memory.db'
+sql_table_name: 'conversation_memory'
+metadata:
+  type: 'MEMORY_STORAGE'
+  module: 'agentuniverse.agent.memory.conversation_memory.memory_storage.sqlite_conversation_memory_storage'
+  class: 'SqliteMemoryStorage'

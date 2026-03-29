@@ -25,13 +25,38 @@
 /opt/anaconda3/envs/au311/bin/python /Users/ayan/实验室数据/复现多Agent框架/agentUniverse-master/examples/methane_expert_app/intelligence/test/run_methane_peer_agent.py
 ```
 
+## 前端演示页
+
+1. 启动服务端：
+
+```bash
+/opt/anaconda3/envs/au311/bin/python /Users/ayan/实验室数据/复现多Agent框架/agentUniverse-master/examples/methane_expert_app/bootstrap/intelligence/server_application.py
+```
+
+2. 浏览器打开：
+
+```text
+http://127.0.0.1:8888/
+```
+
+说明：前端页面会调用 `/service_run`，固定使用 `service_id = methane_peer_service`。
+当前服务端已将同步调用超时设置为 120 秒（避免 PEER 链路较长时出现 504）。
+
+## 双库扩展
+
+Neo4j 双库路由初始方案见：
+
+- [DUAL_ENGINE_ROUTING_PLAN.md](/Users/ayan/实验室数据/复现多Agent框架/agentUniverse-master/examples/methane_expert_app/DUAL_ENGINE_ROUTING_PLAN.md)
+
 ## 当前能力（初始版）
 
 - 面向你当前数据库（`core.emission_record / facility / facility_year`）
 - 优先覆盖：
   - 清单筛选与阈值排名
   - 趋势与对比（按年份、州/县）
-  - 解释溯源（口径、限制、证据）
+- 解释溯源（口径、限制、证据）
+- 已接入会话记忆：`global_conversation_memory`（sqlite 持久化）
+- 执行阶段支持工具选择日志：可看到子任务命中 `list/info/query` 的过程
 
 ## 已知限制
 

@@ -21,7 +21,7 @@ rag_router = []
 doc_processor = []
 query_paraphraser = []
 memory_compressor = []
-memory_storage = []
+memory_storage = ['${ROOT_PACKAGE}.intelligence.agentic.memory.memory_storage']
 log_sink = []
 llm_channel = ['${ROOT_PACKAGE}.intelligence.agentic.llm']
 sqldb_wrapper = ['${ROOT_PACKAGE}.intelligence.sqldb_wrapper']
@@ -49,4 +49,3 @@ dir = './monitor'
 
 [EXTENSION_MODULES]
 class_list = []
-

@@ -1,0 +1,140 @@
+:root {
+  --bg: #f3efe6;
+  --ink: #0f2a3a;
+  --ink-soft: #35515f;
+  --accent: #0a7b83;
+  --accent-2: #f4a259;
+  --panel: #fffdf8;
+  --line: #d8d2c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -5%, #e6f5f5 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, #ffe9d4 0%, transparent 55%),
+    var(--bg);
+}
+
+.page {
+  max-width: 980px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f2a3a 0%, #0a7b83 55%, #f4a259 100%);
+  color: #fff;
+  padding: 20px 18px;
+  border-radius: 14px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.hero p {
+  margin: 8px 0 0;
+  opacity: 0.95;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+label {
+  display: block;
+  margin: 8px 0 6px;
+  font-weight: 600;
+}
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #c6c1b6;
+  border-radius: 10px;
+  padding: 10px 11px;
+  font-size: 14px;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  border: 1px solid #b2d4d6;
+  background: #f2fbfb;
+  color: #0d5760;
+  border-radius: 999px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.actions {
+  margin-top: 12px;
+}
+
+#askBtn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(120deg, var(--accent), #1d9ca5);
+  cursor: pointer;
+}
+
+#askBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "JetBrains Mono", monospace;
+  background: #f8f7f2;
+  border-radius: 10px;
+  border: 1px dashed #cdc6bb;
+  padding: 10px;
+  min-height: 70px;
+}
+
+.raw {
+  max-height: 260px;
+  overflow: auto;
+}
+
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: 22px;
+  }
+}

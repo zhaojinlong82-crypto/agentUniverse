@@ -7,7 +7,7 @@ profile:
     name: 'qwen-max'
     temperature: 0.1
 memory:
-  name: ''
+  conversation_memory: 'global_conversation_memory'
 action:
   knowledge: []
   tool:

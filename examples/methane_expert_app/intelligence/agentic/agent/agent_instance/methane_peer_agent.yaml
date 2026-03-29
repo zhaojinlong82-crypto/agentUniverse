@@ -10,7 +10,7 @@ profile:
   eval_threshold: 60
   jump_step: 'planning'
 memory:
-  name: ''
+  conversation_memory: 'global_conversation_memory'
 metadata:
   type: 'AGENT'
   module: 'methane_expert_app.intelligence.agentic.agent.agent_template.methane_peer_router_agent_template'

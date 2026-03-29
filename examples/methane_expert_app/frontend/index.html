@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methane Expert UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>CH4 Facility Copilot</h1>
+      <p>设施级甲烷排放问答界面（连接 <code>methane_peer_service</code>）</p>
+    </section>
+
+    <section class="panel">
+      <label for="sessionId">Session ID</label>
+      <input id="sessionId" type="text" value="methane-ui-session" />
+
+      <label for="question">问题</label>
+      <textarea id="question" rows="5" placeholder="例如：请统计2023年洛杉矶县甲烷排放最高的前五个设施。"></textarea>
+
+      <div class="quick">
+        <button class="chip" data-q="请统计2023年洛杉矶县甲烷排放最高的前五个设施。">洛杉矶 Top5</button>
+        <button class="chip" data-q="请分析2018到2023年德州甲烷排放趋势，并给出结论。">德州趋势</button>
+        <button class="chip" data-q="请说明你这次使用的数据口径、筛选条件和局限。">口径说明</button>
+      </div>
+
+      <div class="actions">
+        <button id="askBtn">发送问题</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>回答</h2>
+      <pre id="answer" class="answer">等待提问...</pre>
+    </section>
+
+    <section class="panel">
+      <h2>原始响应（调试）</h2>
+      <pre id="raw" class="raw"></pre>
+    </section>
+  </main>
+
+  <script src="/ui/ui.js"></script>
+</body>
+</html>

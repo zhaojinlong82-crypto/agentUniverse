@@ -29,6 +29,6 @@ def chat(question: str, session_id: str = "methane-peer-demo"):
 
 if __name__ == "__main__":
     demo_question = (
-        "请我想知道2023年美国甲烷排放中，排放最高的前三个设施"
+        "我想知道2023年美国洛杉矶甲烷排放最高的前五个设施的信息"
     )
     chat(demo_question)

@@ -1,0 +1,20 @@
+info:
+  name: 'methane_sql_execution_agent'
+  description: 'SQL fact execution agent for methane-domain structured evidence'
+profile:
+  prompt_version: methane_sql_execution.cn
+  llm_model:
+    name: 'qwen-max'
+    temperature: 0.1
+memory:
+  conversation_memory: 'global_conversation_memory'
+action:
+  knowledge: []
+  tool:
+    - 'list_sql_database_tool'
+    - 'info_sql_database_tool'
+    - 'query_sql_database_tool'
+metadata:
+  type: 'AGENT'
+  module: 'methane_expert_app.intelligence.agentic.agent.agent_template.methane_executing_agent_template'
+  class: 'MethaneExecutingAgentTemplate'

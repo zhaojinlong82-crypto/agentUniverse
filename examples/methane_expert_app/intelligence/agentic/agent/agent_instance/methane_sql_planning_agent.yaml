@@ -1,0 +1,14 @@
+info:
+  name: 'methane_sql_planning_agent'
+  description: 'SQL planning agent for methane-domain fact queries'
+profile:
+  prompt_version: methane_sql_planning.cn
+  llm_model:
+    name: 'qwen-max'
+    temperature: 0.1
+memory:
+  conversation_memory: 'global_conversation_memory'
+metadata:
+  type: 'AGENT'
+  module: 'methane_expert_app.intelligence.agentic.agent.agent_template.methane_planning_agent_template'
+  class: 'MethanePlanningAgentTemplate'

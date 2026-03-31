@@ -1,6 +1,5 @@
 name: 'methane_peer_service'
-description: 'Service for methane PEER agent (initial version).'
+description: 'Service for methane multi-agent orchestration with router, SQL, fusion and review roles.'
 agent: 'methane_peer_agent'
 metadata:
   type: 'SERVICE'
-

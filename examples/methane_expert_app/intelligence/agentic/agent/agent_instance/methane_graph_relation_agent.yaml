@@ -1,0 +1,14 @@
+info:
+  name: 'methane_graph_relation_agent'
+  description: 'Graph relation agent for future Neo4j-based methane relation reasoning'
+profile:
+  prompt_version: methane_graph_relation.cn
+  llm_model:
+    name: 'qwen-max'
+    temperature: 0.1
+memory:
+  conversation_memory: 'global_conversation_memory'
+metadata:
+  type: 'AGENT'
+  module: 'methane_expert_app.intelligence.agentic.agent.agent_template.methane_role_stub_agent_template'
+  class: 'MethaneRoleStubAgentTemplate'

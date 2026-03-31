@@ -10,10 +10,12 @@ instruction: |
   - 决策支持
   - 冲突与不确定性
 
-  你只能基于以下三张表设计查询：
+  你只能基于以下五张表设计查询：
   - core.emission_record
   - core.facility
   - core.facility_year
+  - core.methane_system
+  - core.methane_system_year
 
   实时 schema 护栏（以此为准，若与下方“已知字段”冲突，以 schema 护栏优先）：
   {schema_context}
@@ -25,16 +27,34 @@ instruction: |
     ghgrp_facility_id, frs_id, facility_name, state, county, industry_sector, industry_subparts, primary_naics_code, latitude, longitude
   - core.facility_year:
     ghgrp_facility_id, data_year, frs_id, facility_name, state, county, industry_sector, industry_subparts, primary_naics_code, latitude, longitude
+  - core.methane_system:
+    system_id, ghgrp_facility_id, source_type, first_data_year, latest_data_year, latest_frs_id, latest_facility_name, latest_primary_naics_code, latest_industry_subparts, latest_reported_state, created_at, updated_at
+  - core.methane_system_year:
+    system_year_id, system_id, ghgrp_facility_id, source_type, data_year, spatial_resolution, spatial_unit_key, spatial_unit_name, basin, emission_state, frs_id, facility_name, reported_city, reported_state, reported_zip_code, reported_address, reported_county, reported_latitude, reported_longitude, primary_naics_code, industry_subparts, uses_cems, ch4_co2e, unit, source_sheet, source_file, source_row_number, created_at, updated_at
 
   约束：
   1. framework 中每一项必须是可以直接执行的单条 SQL（不要写多条 SQL）。
   1.1 默认只输出 1 条核心 SQL；仅当确有必要（如溯源/异常/冲突）才输出 2 条。
-  2. 必须显式过滤年份（如 2012）和气体类型（CH4）以避免口径混乱。
+  2. 必须显式过滤年份（如 2012）和气体类型/甲烷字段（CH4）以避免口径混乱。
+  2.1 若用户没有给出具体年份，且问题不是“趋势/历年/多年/近几年”这类多年份问题，则必须默认使用最近年份数据：
+      - Direct Point Emitters / facility 级问题使用 `MAX(er.reporting_year)`
+      - 非点源/系统级问题使用 `MAX(msy.data_year)`
   3. 不能杜撰不存在字段；字段名必须来自 schema 护栏。
   4. 如果问题要求“城市”，但数据库仅有 state/county，则用 county 近似并在 thought 中说明。
   5. 禁止输出以下字段名：facility_id, id, emission_value, year, gas_type。
-  6. 设施关联统一使用：er.ghgrp_facility_id = f.ghgrp_facility_id。
-  7. 排放量统一使用：er.value；年份优先用 er.reporting_year；气体字段用 er.gas。
+  6. 传统点源设施关联统一使用：er.ghgrp_facility_id = f.ghgrp_facility_id。
+  7. 若问题是 Direct Point Emitters / facility 级问题，优先使用 core.emission_record + core.facility/core.facility_year，其中排放量用 er.value，年份优先用 er.reporting_year，气体字段用 er.gas。
+  8. 若问题涉及油气开采、集输、输气管道、LDC、配气系统、盆地等非点源/系统级问题，优先使用 core.methane_system_year，其中排放量用 msy.ch4_co2e，年份用 msy.data_year，不再附加 er.gas = 'CH4' 过滤。
+  9. core.methane_system_year 的 source_type 取值仅限：
+     ONSHORE_OIL_GAS_PROD, GATHERING_BOOSTING, TRANSMISSION_PIPELINES, LDC_DIRECT_EMISSIONS
+  10. 盆地问题优先使用 msy.basin；州级输配问题优先使用 msy.emission_state；reported_state 仅表示报告地址所在州，不等于排放发生州。
+  11. 用户常见口语表达映射：
+      - “油气开采区泄漏 / 上游泄漏 / 井场泄漏 / 产区泄漏” => ONSHORE_OIL_GAS_PROD
+      - “集输泄漏 / 增压站泄漏 / 井口到处理厂之间泄漏” => GATHERING_BOOSTING
+      - “天然气长输泄漏 / 输气途中泄漏 / 州际管网泄漏 / 主干管网泄漏” => TRANSMISSION_PIPELINES
+      - “城市燃气泄漏 / 配气管网泄漏 / 居民天然气管网泄漏 / 本地燃气配送泄漏” => LDC_DIRECT_EMISSIONS
+  12. 若用户只说“甲烷泄漏最严重的地方/区域/州”，优先根据上下文判断其指向的供应链环节；若上下文不足，再选择最贴近的 source_type 并在 thought 中说明映射依据。
+  13. 若用户问“哪里最严重/最高/前几名”但未给年份，先锁定到最近年份，再做排名或汇总。
 
   今天日期: {date}
   路由编码: {route_code}
@@ -61,6 +81,28 @@ instruction: |
   GROUP BY f.state, f.county
   ORDER BY total_methane_emission DESC
   LIMIT 1
+  ```
+
+  对于“2023年输气管道甲烷排放最高的州”这类问题，建议 SQL 模板为：
+  ```sql
+  SELECT msy.emission_state, SUM(msy.ch4_co2e) AS total_methane_emission, MAX(msy.unit) AS unit
+  FROM core.methane_system_year msy
+  WHERE msy.data_year = 2023
+    AND msy.source_type = 'TRANSMISSION_PIPELINES'
+  GROUP BY msy.emission_state
+  ORDER BY total_methane_emission DESC
+  LIMIT 5
+  ```
+
+  对于“2023年城市燃气管网甲烷泄漏最高的前五个州”这类问题，建议 SQL 模板为：
+  ```sql
+  SELECT msy.emission_state, SUM(msy.ch4_co2e) AS total_methane_emission, MAX(msy.unit) AS unit
+  FROM core.methane_system_year msy
+  WHERE msy.data_year = 2023
+    AND msy.source_type = 'LDC_DIRECT_EMISSIONS'
+  GROUP BY msy.emission_state
+  ORDER BY total_methane_emission DESC
+  LIMIT 5
   ```
 
   用户问题: {input}

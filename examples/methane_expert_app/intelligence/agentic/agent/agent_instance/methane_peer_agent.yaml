@@ -1,11 +1,11 @@
 info:
   name: 'methane_peer_agent'
-  description: 'Methane facility-domain PEER agent (initial version)'
+  description: 'Methane facility-domain orchestration agent with router and domain roles'
 profile:
-  planning: 'methane_planning_agent'
-  executing: 'methane_executing_agent'
-  expressing: 'methane_expressing_agent'
-  reviewing: 'methane_reviewing_agent'
+  planning: 'methane_sql_planning_agent'
+  executing: 'methane_sql_execution_agent'
+  expressing: 'methane_evidence_fusion_agent'
+  reviewing: 'methane_review_uncertainty_agent'
   retry_count: 2
   eval_threshold: 60
   jump_step: 'planning'

@@ -31,7 +31,7 @@ class MethaneExecutingAgentTemplate(ExecutingAgentTemplate):
     }
     _DEFAULT_INFO_TABLES: ClassVar[str] = os.getenv(
         "METHANE_INFO_TABLES_DEFAULT",
-        "emission_record,facility,facility_year",
+        "emission_record,facility,facility_year,methane_system,methane_system_year",
     )
     _TOOL_CANDIDATES: ClassVar[list[str]] = [
         "list_sql_database_tool",

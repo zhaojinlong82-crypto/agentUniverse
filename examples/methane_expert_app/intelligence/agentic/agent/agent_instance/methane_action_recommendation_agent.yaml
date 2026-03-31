@@ -1,0 +1,14 @@
+info:
+  name: 'methane_action_recommendation_agent'
+  description: 'Action recommendation agent for methane governance and inspection prioritization'
+profile:
+  prompt_version: methane_action_recommendation.cn
+  llm_model:
+    name: 'qwen-max'
+    temperature: 0.1
+memory:
+  conversation_memory: 'global_conversation_memory'
+metadata:
+  type: 'AGENT'
+  module: 'methane_expert_app.intelligence.agentic.agent.agent_template.methane_role_stub_agent_template'
+  class: 'MethaneRoleStubAgentTemplate'
